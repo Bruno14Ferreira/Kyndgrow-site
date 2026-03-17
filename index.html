@@ -1,137 +1,837 @@
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="pt-PT">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Kyndgrow</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+  <meta
+    name="description"
+    content="Kyndgrow - plataforma digital que aproxima pais e cuidadores com segurança, transparência e cuidado humano."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
   <style>
+    :root {
+      --bg: #f6f0eb;
+      --surface: rgba(255, 255, 255, 0.72);
+      --surface-strong: #ffffff;
+      --text: #4f2414;
+      --text-soft: #9b7866;
+      --accent: #df8735;
+      --accent-dark: #c86d1d;
+      --line: rgba(92, 48, 24, 0.12);
+      --shadow: 0 18px 45px rgba(88, 52, 34, 0.12);
+      --radius-xl: 32px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --container: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
     body {
       margin: 0;
-      font-family: 'Segoe UI', sans-serif;
-      background-color: #F5EFEA;
-      color: #3E2A1F;
+      font-family: "Inter", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(223, 135, 53, 0.08), transparent 30%),
+        radial-gradient(circle at 85% 18%, rgba(115, 177, 170, 0.12), transparent 24%),
+        var(--bg);
     }
 
-    header {
-      display: flex;
-      justify-content: space-between;
-      padding: 20px 60px;
-      background: #fff;
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(var(--container), calc(100% - 32px));
+      margin: 0 auto;
     }
 
-    nav a {
-      margin: 0 15px;
-      text-decoration: none;
-      color: #3E2A1F;
+    .topbar-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      padding-top: 14px;
     }
 
-    .btn {
-      background: #E38B3D;
-      color: white;
-      padding: 10px 20px;
-      border-radius: 10px;
-      text-decoration: none;
-    }
-
-    .hero {
+    .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 80px 60px;
+      gap: 24px;
+      padding: 16px 22px;
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(12px);
+      border-radius: 24px;
+      box-shadow: 0 10px 30px rgba(82, 55, 41, 0.08);
     }
 
-    .hero-text {
-      max-width: 500px;
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: "Baloo 2", system-ui, sans-serif;
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: 0.2px;
     }
 
-    .hero h1 {
-      font-size: 48px;
-      line-height: 1.2;
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(145deg, #fff7ef, #f7dfc4);
+      color: var(--accent);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.8);
+      font-size: 1.4rem;
     }
 
-    .highlight {
-      color: #E38B3D;
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
     }
 
-    .hero p {
-      margin-top: 20px;
-      color: #6e5a4e;
+    .nav a {
+      padding: 12px 16px;
+      font-size: 0.96rem;
+      color: rgba(79, 36, 20, 0.82);
+      border-radius: 14px;
+      transition: 0.25s ease;
     }
 
-    .buttons {
-      margin-top: 30px;
+    .nav a:hover { background: rgba(223, 135, 53, 0.09); color: var(--accent-dark); }
+
+    .nav .divider {
+      width: 1px;
+      height: 26px;
+      background: var(--line);
+      margin: 0 6px;
     }
 
-    .buttons a {
-      margin-right: 15px;
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border-radius: 16px;
+      font-weight: 600;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      cursor: pointer;
     }
 
-    .secondary {
-      border: 1px solid #ccc;
-      padding: 10px 20px;
-      border-radius: 10px;
-      text-decoration: none;
-      color: #3E2A1F;
-      background: white;
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 28px rgba(171, 102, 37, 0.18);
     }
 
-    .hero img {
-      width: 350px;
+    .btn-primary {
+      background: linear-gradient(180deg, #e69a51, var(--accent));
+      color: white;
+      padding: 14px 22px;
+      box-shadow: 0 12px 24px rgba(223, 135, 53, 0.24);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--line);
+      color: var(--text);
+      padding: 14px 22px;
+    }
+
+    .hero {
+      padding: 56px 0 32px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.04fr 0.96fr;
+      gap: 56px;
+      align-items: center;
+      min-height: 78vh;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255, 248, 241, 0.9);
+      color: #a36435;
+      border: 1px solid rgba(223, 135, 53, 0.12);
+      font-size: 0.95rem;
+      margin-bottom: 24px;
+    }
+
+    .eyebrow span { font-size: 1rem; }
+
+    h1, h2, h3 {
+      margin: 0;
+      font-family: "Baloo 2", system-ui, sans-serif;
+      line-height: 0.96;
+      letter-spacing: -0.6px;
+    }
+
+    h1 {
+      font-size: clamp(3.5rem, 7vw, 6.2rem);
+      max-width: 660px;
+      text-wrap: balance;
+    }
+
+    .accent { color: var(--accent); }
+
+    .hero-copy p {
+      font-size: 1.18rem;
+      line-height: 1.9;
+      max-width: 620px;
+      color: var(--text-soft);
+      margin: 28px 0 34px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .hero-points {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      color: #866352;
+      font-size: 0.98rem;
+    }
+
+    .hero-points span {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.52);
+      border: 1px solid rgba(92, 48, 24, 0.08);
+      padding: 12px 14px;
+      border-radius: 999px;
+    }
+
+    .visual-wrap {
+      position: relative;
+      padding: 28px 0;
+    }
+
+    .visual-card {
+      position: relative;
+      width: min(100%, 530px);
+      margin-left: auto;
+      border-radius: 38px;
+      background: linear-gradient(145deg, #cae1dd 0%, #aec4b8 35%, #ead9cc 100%);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      border: 8px solid rgba(255,255,255,0.72);
+    }
+
+    .visual-card::before,
+    .visual-card::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.22);
+      filter: blur(2px);
+    }
+
+    .visual-card::before {
+      width: 230px;
+      height: 230px;
+      left: -24px;
+      top: 20px;
+    }
+
+    .visual-card::after {
+      width: 170px;
+      height: 170px;
+      right: 22px;
+      top: 34px;
+    }
+
+    .visual-content {
+      position: relative;
+      border-radius: 28px;
+      min-height: 410px;
+      padding: 30px 24px 22px;
+      display: grid;
+      align-items: end;
+      overflow: hidden;
+    }
+
+    .people {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      align-items: end;
+      gap: 10px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .person {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .head {
+      border-radius: 50%;
+      background: #f3c8aa;
+      box-shadow: inset 0 -10px 0 rgba(0,0,0,0.06);
+    }
+
+    .body {
+      border-radius: 26px 26px 18px 18px;
+      box-shadow: inset 0 2px 0 rgba(255,255,255,0.22);
+    }
+
+    .adult-1 .head { width: 78px; height: 78px; background: #8e4e34; }
+    .adult-1 .body { width: 92px; height: 126px; background: #efdbcf; }
+
+    .adult-2 .head { width: 92px; height: 92px; background: #2f2a27; }
+    .adult-2 .body { width: 108px; height: 154px; background: #69937f; }
+
+    .adult-3 .head { width: 88px; height: 88px; background: #473025; }
+    .adult-3 .body { width: 102px; height: 142px; background: #d8d9d6; }
+
+    .adult-4 .head { width: 82px; height: 82px; background: #cb9278; }
+    .adult-4 .body { width: 94px; height: 132px; background: #efc4b7; }
+
+    .child-1 .head, .child-2 .head { width: 58px; height: 58px; background: #d39d79; }
+    .child-1 .body { width: 70px; height: 88px; background: #9fb59d; }
+    .child-2 .body { width: 70px; height: 88px; background: #f0b25c; }
+
+    .children-stack {
+      position: absolute;
+      left: 48%;
+      bottom: 18px;
+      display: flex;
+      gap: 14px;
+      z-index: 2;
+      transform: translateX(-10%);
+    }
+
+    .badge {
+      position: absolute;
+      left: -10px;
+      bottom: 10px;
+      z-index: 3;
+      background: rgba(255, 255, 255, 0.96);
+      padding: 16px 20px;
+      border-radius: 22px;
+      box-shadow: 0 14px 34px rgba(55, 34, 24, 0.14);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 196px;
+    }
+
+    .badge-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: #fff6ec;
+      display: grid;
+      place-items: center;
+      color: var(--accent);
+      font-size: 1rem;
+    }
+
+    .badge small {
+      display: block;
+      color: var(--text-soft);
+      font-size: 0.82rem;
+      margin-bottom: 3px;
+    }
+
+    .badge strong { font-size: 1.08rem; }
+
+    .section {
+      padding: 44px 0;
+    }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: end;
+      margin-bottom: 26px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+      max-width: 520px;
+    }
+
+    .section-heading p {
+      max-width: 560px;
+      color: var(--text-soft);
+      line-height: 1.8;
+      margin: 0;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.72);
+      border: 1px solid rgba(92, 48, 24, 0.08);
+      border-radius: 26px;
+      padding: 26px;
+      box-shadow: 0 12px 30px rgba(92, 48, 24, 0.06);
+    }
+
+    .card-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 18px;
+      background: #fff6ed;
+      display: grid;
+      place-items: center;
+      color: var(--accent);
+      font-size: 1.35rem;
+      margin-bottom: 16px;
+    }
+
+    .card h3 {
+      font-size: 1.8rem;
+      margin-bottom: 12px;
+    }
+
+    .card p {
+      color: var(--text-soft);
+      line-height: 1.75;
+      margin: 0;
+    }
+
+    .services {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .service-panel {
+      padding: 28px;
+      border-radius: 30px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.8), rgba(255,255,255,0.64));
+      border: 1px solid rgba(92, 48, 24, 0.08);
+      box-shadow: 0 14px 34px rgba(92, 48, 24, 0.06);
+    }
+
+    .service-list {
+      display: grid;
+      gap: 14px;
+      margin-top: 22px;
+    }
+
+    .service-item {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 14px;
+      align-items: start;
+      padding: 16px;
       border-radius: 20px;
+      background: rgba(246, 240, 235, 0.82);
     }
 
-    section {
-      padding: 60px;
-      text-align: center;
+    .service-item b { display: block; margin-bottom: 4px; }
+    .service-item p { margin: 0; color: var(--text-soft); line-height: 1.65; }
+
+    .mini-stat {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.8);
+      border: 1px solid rgba(92, 48, 24, 0.08);
+      margin: 8px 10px 0 0;
+      color: #7c5c4d;
+    }
+
+    .cta {
+      padding: 26px;
+      border-radius: 32px;
+      background: linear-gradient(135deg, #fff6ef, #f4e2d2 60%, #efd3bb);
+      border: 1px solid rgba(223, 135, 53, 0.16);
+      box-shadow: 0 20px 40px rgba(171, 102, 37, 0.09);
+    }
+
+    .cta h3 { font-size: 2.2rem; margin-bottom: 12px; }
+    .cta p { color: #8e6d5d; line-height: 1.8; margin: 0 0 20px; }
+
+    .testimonials {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .quote {
+      font-size: 1.08rem;
+      line-height: 1.8;
+      color: #6e5447;
+      margin: 0 0 18px;
+    }
+
+    .author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #f0c4a7, #d69267);
+    }
+
+    .footer {
+      padding: 26px 0 46px;
+      color: #8b6a59;
+      font-size: 0.94rem;
+    }
+
+    .footer-box {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      padding-top: 18px;
+      border-top: 1px solid rgba(92, 48, 24, 0.1);
+    }
+
+    @media (max-width: 1080px) {
+      .hero-grid,
+      .services,
+      .grid-3,
+      .testimonials {
+        grid-template-columns: 1fr;
+      }
+
+      .section-heading {
+        align-items: start;
+        flex-direction: column;
+      }
+
+      .visual-card { margin: 0 auto; }
+    }
+
+    @media (max-width: 760px) {
+      .topbar {
+        padding: 14px 16px;
+      }
+
+      .nav {
+        display: none;
+      }
+
+      .hero {
+        padding-top: 24px;
+      }
+
+      h1 { font-size: clamp(2.8rem, 16vw, 4.5rem); }
+
+      .hero-copy p { font-size: 1.03rem; }
+
+      .visual-content { min-height: 340px; }
+
+      .people { gap: 6px; transform: scale(0.9); transform-origin: bottom center; }
+      .children-stack { gap: 8px; left: 44%; }
+      .badge { left: 10px; bottom: 8px; min-width: auto; }
+
+      .card,
+      .service-panel,
+      .cta { padding: 22px; }
     }
   </style>
 </head>
-
 <body>
+  <div class="topbar-wrap">
+    <div class="container">
+      <header class="topbar">
+        <a class="brand" href="#inicio" aria-label="Kyndgrow">
+          <div class="brand-mark">🧡</div>
+          <span>Kyndgrow</span>
+        </a>
 
-<header>
-  <div><strong>Kyndgrow</strong></div>
-  <nav>
-    <a href="#">Início</a>
-    <a href="#">Serviços</a>
-    <a href="#">Entrar</a>
-    <a href="#" class="btn">Começar</a>
-  </nav>
-</header>
-
-<section class="hero">
-  <div class="hero-text">
-    <h1>
-      Fazemos a ponte entre o seu 
-      <span class="highlight">tesouro</span> 
-      e quem melhor o pode cuidar
-    </h1>
-
-    <p>
-      Uma plataforma completa que aproxima pais e cuidadores.
-      Acompanhe o dia a dia da sua criança com tranquilidade,
-      transparência e muito amor.
-    </p>
-
-    <div class="buttons">
-      <a href="#" class="btn">Começar Agora</a>
-      <a href="#" class="secondary">Ver Serviços</a>
+        <nav class="nav" aria-label="Menu principal">
+          <a href="#inicio">Início</a>
+          <a href="#como-funciona">Como funciona</a>
+          <a href="#servicos">Serviços</a>
+          <a href="#testemunhos">Confiança</a>
+          <div class="divider"></div>
+          <a href="https://hello-world--brunomsf.replit.app" target="_blank" rel="noreferrer">Entrar</a>
+          <a class="btn btn-primary" href="https://hello-world--brunomsf.replit.app" target="_blank" rel="noreferrer">Começar</a>
+        </nav>
+      </header>
     </div>
   </div>
 
-  <img src="https://via.placeholder.com/350" alt="Família">
-</section>
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow"><span>✨</span> O melhor cuidado para quem mais ama</div>
+          <h1>
+            Fazemos a ponte<br />
+            entre o seu<br />
+            <span class="accent">tesouro</span> e quem<br />
+            melhor o pode<br />
+            cuidar
+          </h1>
+          <p>
+            Uma plataforma digital que aproxima pais e cuidadores com segurança,
+            transparência e proximidade. Acompanhe o dia a dia da sua criança com mais
+            tranquilidade, comunicação clara e muito amor.
+          </p>
 
-<section>
-  <h2>Como funciona</h2>
-  <p>Escolha um cuidador, acompanhe em tempo real e tenha total confiança.</p>
-</section>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://hello-world--brunomsf.replit.app" target="_blank" rel="noreferrer">Começar agora →</a>
+            <a class="btn btn-secondary" href="#servicos">Ver serviços</a>
+          </div>
 
-<section>
-  <h2>Porquê a Kyndgrow?</h2>
-  <p>Segurança, transparência e cuidado humano em primeiro lugar.</p>
-</section>
+          <div class="hero-points">
+            <span>✔ Acesso simples</span>
+            <span>✔ Comunicação transparente</span>
+            <span>✔ Experiência humana</span>
+          </div>
+        </div>
 
+        <div class="visual-wrap" aria-hidden="true">
+          <div class="visual-card">
+            <div class="visual-content">
+              <div class="people">
+                <div class="person adult-1">
+                  <div class="head"></div>
+                  <div class="body"></div>
+                </div>
+                <div class="person adult-2">
+                  <div class="head"></div>
+                  <div class="body"></div>
+                </div>
+                <div class="person adult-3">
+                  <div class="head"></div>
+                  <div class="body"></div>
+                </div>
+                <div class="person adult-4">
+                  <div class="head"></div>
+                  <div class="body"></div>
+                </div>
+                <div></div>
+              </div>
+              <div class="children-stack">
+                <div class="person child-1">
+                  <div class="head"></div>
+                  <div class="body"></div>
+                </div>
+                <div class="person child-2">
+                  <div class="head"></div>
+                  <div class="body"></div>
+                </div>
+              </div>
+            </div>
+            <div class="badge">
+              <div class="badge-icon">🤍</div>
+              <div>
+                <small>Avaliação</small>
+                <strong>5.0 Estrelas</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="como-funciona">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Uma experiência simples, segura e pensada para famílias</h2>
+          <p>
+            A Kyndgrow foi desenhada para tornar a procura e o acompanhamento de
+            cuidadores mais claro, próximo e fiável. Tudo num só lugar, com uma linguagem
+            acolhedora e uma experiência intuitiva.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="card-icon">🔎</div>
+            <h3>Encontrar</h3>
+            <p>
+              Descubra cuidadores adequados às necessidades da criança, com informação
+              organizada e uma navegação fácil de compreender.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">💬</div>
+            <h3>Acompanhar</h3>
+            <p>
+              Centralize a comunicação e acompanhe o dia a dia com mais tranquilidade,
+              reduzindo dúvidas e aumentando a confiança.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">🛡️</div>
+            <h3>Confiar</h3>
+            <p>
+              Promova relações mais seguras entre famílias e cuidadores através de uma
+              plataforma com foco em transparência, proximidade e cuidado humano.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="servicos">
+      <div class="container services">
+        <div class="service-panel">
+          <div class="section-heading" style="margin-bottom: 8px; display:block;">
+            <h2>O que a Kyndgrow oferece</h2>
+            <p style="margin-top: 14px;">
+              Uma presença digital moderna para apresentar a plataforma e direcionar os
+              utilizadores para a aplicação principal.
+            </p>
+          </div>
+
+          <div class="service-list">
+            <div class="service-item">
+              <div class="card-icon" style="margin:0; width:46px; height:46px;">👩‍👧</div>
+              <div>
+                <b>Ligação entre pais e cuidadores</b>
+                <p>Uma proposta centrada em confiança, clareza de informação e proximidade emocional.</p>
+              </div>
+            </div>
+
+            <div class="service-item">
+              <div class="card-icon" style="margin:0; width:46px; height:46px;">📱</div>
+              <div>
+                <b>Acesso direto à app</b>
+                <p>O site funciona como ponto de entrada para a aplicação já disponível no Replit.</p>
+              </div>
+            </div>
+
+            <div class="service-item">
+              <div class="card-icon" style="margin:0; width:46px; height:46px;">🤝</div>
+              <div>
+                <b>Experiência acolhedora</b>
+                <p>Design caloroso, tipografia amigável e identidade visual coerente com a marca.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="service-panel">
+          <h2 style="font-size: 2.4rem; margin-bottom: 14px;">Pensado para apresentar o projeto com impacto</h2>
+          <p style="color: var(--text-soft); line-height: 1.8; margin: 0 0 14px;">
+            Esta landing page ajuda a explicar o valor da Kyndgrow de forma clara e profissional,
+            ideal para demonstração académica, apresentação do conceito e encaminhamento para a plataforma.
+          </p>
+
+          <div>
+            <span class="mini-stat">🎓 Projeto final</span>
+            <span class="mini-stat">🌐 Site gratuito</span>
+            <span class="mini-stat">🔗 Ligação à app</span>
+          </div>
+
+          <div class="cta" style="margin-top: 22px;">
+            <h3>Experimentar a plataforma</h3>
+            <p>
+              Abra a aplicação e explore a experiência digital da Kyndgrow.
+            </p>
+            <a class="btn btn-primary" href="https://hello-world--brunomsf.replit.app" target="_blank" rel="noreferrer">Entrar na app</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="testemunhos">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Uma marca construída em confiança e cuidado</h2>
+          <p>
+            Mesmo numa fase inicial, a mensagem da Kyndgrow transmite proximidade, serenidade e responsabilidade.
+            Estes elementos tornam o projeto memorável e mais convincente numa apresentação final.
+          </p>
+        </div>
+
+        <div class="testimonials">
+          <article class="card">
+            <p class="quote">
+              “A identidade transmite imediatamente cuidado infantil, segurança e calor humano.”
+            </p>
+            <div class="author">
+              <div class="avatar"></div>
+              <div>
+                <strong>Foco visual</strong><br />
+                <span style="color: var(--text-soft);">Mensagem acolhedora</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <p class="quote">
+              “O site apresenta o conceito de forma clara e cria uma ponte direta para a aplicação.”
+            </p>
+            <div class="author">
+              <div class="avatar"></div>
+              <div>
+                <strong>Estrutura profissional</strong><br />
+                <span style="color: var(--text-soft);">Pronto para apresentação</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <p class="quote">
+              “A combinação entre design suave e botões de ação claros ajuda a valorizar o projeto.”
+            </p>
+            <div class="author">
+              <div class="avatar"></div>
+              <div>
+                <strong>Experiência intuitiva</strong><br />
+                <span style="color: var(--text-soft);">Navegação simples</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-box">
+      <div>© 2026 Kyndgrow. Plataforma digital para aproximar famílias e cuidadores.</div>
+      <div>
+        <a href="#inicio">Início</a>
+        ·
+        <a href="#servicos">Serviços</a>
+        ·
+        <a href="https://hello-world--brunomsf.replit.app" target="_blank" rel="noreferrer">Entrar</a>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
